@@ -1,0 +1,1325 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TechPath VN Pro — Trắc nghiệm Hướng nghiệp Kỹ thuật & Công nghệ (30 Câu • 10 Chỉ số)</title>
+  <meta name="description" content="Đánh giá toàn diện 30 câu hỏi qua 10 chỉ số năng lực & sở thích để khám phá ngành học và top 10 trường đại học, học viện kỹ thuật hàng đầu tại Hà Nội (HUST, UET, MTA, KMA, PTIT, HaUI, EPU, HUCE, UTC, HUMG)." />
+
+  <!-- Open Graph / Zalo / Facebook Preview Meta Tags -->
+  <meta property="og:type" content="website" />
+  <meta property="og:locale" content="vi_VN" />
+  <meta property="og:site_name" content="TechPath VN Pro" />
+  <meta property="og:title" content="TechPath VN Pro — Trắc nghiệm Hướng nghiệp Kỹ thuật & Công nghệ" />
+  <meta property="og:description" content="Bài trắc nghiệm 30 câu hỏi phân tích 10 chỉ số năng lực, tính cách & sở thích, đề xuất ngành học và 10 trường ĐH/Học viện kỹ thuật trọng điểm tại Hà Nội." />
+  <meta property="og:image" content="https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=1200&h=630&q=80" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+
+  <!-- Twitter Card -->
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="TechPath VN Pro — Định hướng Ngành & Trường Kỹ thuật Hà Nội" />
+  <meta name="twitter:description" content="30 câu hỏi • Biểu đồ Radar 10 chỉ số • Gợi ý cá nhân hóa cho 10 trường ĐH Kỹ thuật trọng điểm." />
+  <meta name="twitter:image" content="https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=1200&h=630&q=80" />
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Chart.js -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.3/dist/chart.umd.min.js"></script>
+  <!-- html2canvas for exporting PNG -->
+  <script src="https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js"></script>
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <style>
+    body {
+      font-family: 'Be Vietnam Pro', sans-serif;
+      background-color: #f8fafc;
+      color: #0f172a;
+    }
+    .gradient-hero {
+      background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 55%, #0284c7 100%);
+    }
+    .glass-card {
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(10px);
+    }
+    .likert-btn {
+      transition: all 0.16s ease;
+    }
+    .likert-btn:hover {
+      transform: translateY(-2px);
+    }
+    @media print {
+      .no-print {
+        display: none !important;
+      }
+      body {
+        background: #ffffff !important;
+      }
+      #result-capture-area {
+        box-shadow: none !important;
+        border: none !important;
+      }
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+  <!-- Header -->
+  <header class="bg-white border-b border-slate-200 sticky top-0 z-30 no-print">
+    <div class="max-w-6xl mx-auto px-4 py-3.5 flex items-center justify-between">
+      <div class="flex items-center gap-3 cursor-pointer" onclick="goHome()">
+        <div class="w-10 h-10 rounded-xl bg-blue-700 text-white flex items-center justify-center font-extrabold text-lg shadow-sm">
+          TP
+        </div>
+        <div>
+          <div class="flex items-center gap-2">
+            <span class="font-extrabold text-slate-900 text-lg tracking-tight">TechPath VN</span>
+            <span class="text-xs font-bold px-2 py-0.5 rounded-full bg-amber-100 text-amber-800 border border-amber-200">PRO 10D</span>
+          </div>
+          <p class="text-xs text-slate-500 hidden sm:block">Hệ thống Đánh giá Đa chỉ số & Hướng nghiệp Kỹ thuật Hà Nội</p>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-2 sm:gap-3">
+        <span id="sheets-badge" class="hidden md:inline-flex items-center gap-1.5 text-xs font-medium px-2.5 py-1 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200">
+          <span class="w-2 h-2 rounded-full bg-emerald-500"></span>
+          Đã kết nối Google Sheets
+        </span>
+        <button onclick="openSheetsModal()" class="text-xs sm:text-sm font-medium text-slate-600 hover:text-blue-700 px-3 py-1.5 rounded-lg border border-slate-200 hover:border-blue-300 bg-slate-50 transition">
+          ⚙ Cấu hình Sheets
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main class="flex-1 max-w-6xl w-full mx-auto px-4 py-6 sm:py-8">
+
+    <!-- ==================== SCREEN 1: INTRO ==================== -->
+    <section id="screen-intro" class="space-y-8">
+      <div class="gradient-hero rounded-3xl p-6 sm:p-10 text-white shadow-xl relative overflow-hidden">
+        <div class="relative z-10 max-w-3xl space-y-5">
+          <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/15 text-sky-200 text-xs font-semibold tracking-wide">
+            <span>30 CÂU HỎI CHUYÊN SÂU</span>
+            <span>•</span>
+            <span>BIỂU ĐỒ RADAR 10 CHỈ SỐ</span>
+            <span>•</span>
+            <span>10 TRƯỜNG KỸ THUẬT HÀ NỘI</span>
+          </div>
+          <h1 class="text-2xl sm:text-4xl font-extrabold leading-tight">
+            Khám phá đúng ngành Kỹ thuật & Trường Đại học dành riêng cho bạn
+          </h1>
+          <p class="text-slate-200 text-sm sm:text-base leading-relaxed">
+            Phân tích đồng thời <strong>Tính cách làm việc</strong>, <strong>Sở thích nghề nghiệp</strong> và <strong>Năng lực tư duy</strong> qua 10 trục chỉ số chuyên biệt để gợi ý nhóm ngành phù hợp và đối chiếu trực tiếp với 10 trường đại học, học viện kỹ thuật trọng điểm tại Hà Nội.
+          </p>
+          <div class="pt-2 flex flex-wrap items-center gap-3">
+            <button onclick="startQuiz()" class="px-6 py-3.5 rounded-xl bg-amber-400 hover:bg-amber-300 text-slate-950 font-bold text-sm sm:text-base shadow-lg transition flex items-center gap-2">
+              <span>Bắt đầu đánh giá (30 câu)</span>
+              <span>→</span>
+            </button>
+            <button onclick="runDemoSample()" class="px-5 py-3.5 rounded-xl bg-white/15 hover:bg-white/25 text-white font-semibold text-sm sm:text-base border border-white/25 transition">
+              Xem thử kết quả mẫu
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- 3 Pillars -->
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+        <div class="bg-white rounded-2xl p-5 border border-slate-200 shadow-sm">
+          <div class="w-10 h-10 rounded-xl bg-blue-50 text-blue-700 flex items-center justify-center font-bold text-lg mb-3">01</div>
+          <h3 class="font-bold text-slate-900 mb-1">10 Chỉ số Năng lực & Sở thích</h3>
+          <p class="text-sm text-slate-600 leading-relaxed">Đo lường chi tiết từ Tư duy Logic, Toán-Lý, Phần cứng, An ninh mạng, Nghiên cứu AI đến Hạ tầng Xây dựng, Năng lượng, Kỷ luật, Quản lý dự án và Tư duy sản phẩm.</p>
+        </div>
+        <div class="bg-white rounded-2xl p-5 border border-slate-200 shadow-sm">
+          <div class="w-10 h-10 rounded-xl bg-emerald-50 text-emerald-700 flex items-center justify-center font-bold text-lg mb-3">02</div>
+          <h3 class="font-bold text-slate-900 mb-1">11 Nhóm ngành Kỹ thuật</h3>
+          <p class="text-sm text-slate-600 leading-relaxed">Đối chiếu trọng số đa chiều để xếp hạng mức độ tương thích của từng chuyên ngành, giải thích rõ lý do hợp với điểm mạnh cốt lõi của thí sinh.</p>
+        </div>
+        <div class="bg-white rounded-2xl p-5 border border-slate-200 shadow-sm">
+          <div class="w-10 h-10 rounded-xl bg-amber-50 text-amber-700 flex items-center justify-center font-bold text-lg mb-3">03</div>
+          <h3 class="font-bold text-slate-900 mb-1">10 Trường ĐH/Học viện Trọng điểm</h3>
+          <p class="text-sm text-slate-600 leading-relaxed">Tích hợp dữ liệu đặc thù đào tạo, tổ hợp xét tuyển và thế mạnh của 10 cơ sở đào tạo kỹ thuật hàng đầu tại Hà Nội.</p>
+        </div>
+      </div>
+
+      <!-- 10 Universities Showcase -->
+      <div class="bg-white rounded-2xl p-6 border border-slate-200 shadow-sm">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-4">
+          <h2 class="font-bold text-slate-900 text-base sm:text-lg">Hệ sinh thái 10 Trường Đại học & Học viện Kỹ thuật tại Hà Nội</h2>
+          <span class="text-xs font-medium text-slate-500">Cập nhật dữ liệu định hướng 2026–2027</span>
+        </div>
+        <div class="grid grid-cols-2 sm:grid-cols-5 gap-2.5 text-xs">
+          <div class="p-3 rounded-xl bg-slate-50 border border-slate-200">
+            <div class="font-extrabold text-red-700">HUST</div>
+            <div class="text-slate-700 font-medium mt-0.5">ĐH Bách khoa Hà Nội</div>
+          </div>
+          <div class="p-3 rounded-xl bg-slate-50 border border-slate-200">
+            <div class="font-extrabold text-blue-700">UET - VNU</div>
+            <div class="text-slate-700 font-medium mt-0.5">ĐH Công nghệ - ĐHQGHN</div>
+          </div>
+          <div class="p-3 rounded-xl bg-slate-50 border border-slate-200">
+            <div class="font-extrabold text-emerald-700">MTA</div>
+            <div class="text-slate-700 font-medium mt-0.5">Học viện Kỹ thuật Quân sự</div>
+          </div>
+          <div class="p-3 rounded-xl bg-slate-50 border border-slate-200">
+            <div class="font-extrabold text-indigo-700">KMA</div>
+            <div class="text-slate-700 font-medium mt-0.5">Học viện Kỹ thuật Mật mã</div>
+          </div>
+          <div class="p-3 rounded-xl bg-slate-50 border border-slate-200">
+            <div class="font-extrabold text-rose-700">PTIT</div>
+            <div class="text-slate-700 font-medium mt-0.5">HV Công nghệ BCVT</div>
+          </div>
+          <div class="p-3 rounded-xl bg-slate-50 border border-slate-200">
+            <div class="font-extrabold text-sky-700">HaUI</div>
+            <div class="text-slate-700 font-medium mt-0.5">ĐH Công nghiệp Hà Nội</div>
+          </div>
+          <div class="p-3 rounded-xl bg-slate-50 border border-slate-200">
+            <div class="font-extrabold text-amber-700">EPU</div>
+            <div class="text-slate-700 font-medium mt-0.5">Đại học Điện lực</div>
+          </div>
+          <div class="p-3 rounded-xl bg-slate-50 border border-slate-200">
+            <div class="font-extrabold text-cyan-700">HUCE</div>
+            <div class="text-slate-700 font-medium mt-0.5">ĐH Xây dựng Hà Nội</div>
+          </div>
+          <div class="p-3 rounded-xl bg-slate-50 border border-slate-200">
+            <div class="font-extrabold text-violet-700">UTC</div>
+            <div class="text-slate-700 font-medium mt-0.5">ĐH Giao thông Vận tải</div>
+          </div>
+          <div class="p-3 rounded-xl bg-slate-50 border border-slate-200">
+            <div class="font-extrabold text-teal-700">HUMG</div>
+            <div class="text-slate-700 font-medium mt-0.5">ĐH Mỏ - Địa chất</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== SCREEN 2: QUIZ WIZARD ==================== -->
+    <section id="screen-quiz" class="hidden space-y-6">
+      <!-- Progress Bar -->
+      <div class="bg-white rounded-2xl p-5 border border-slate-200 shadow-sm">
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+          <div>
+            <span id="step-badge" class="text-xs font-bold uppercase tracking-wider px-2.5 py-1 rounded-md bg-blue-100 text-blue-800">Bước 1 / 4</span>
+            <h2 id="step-title" class="text-lg sm:text-xl font-bold text-slate-900 mt-1.5">Phần 1: Tư duy Logic, Toán-Lý & Phần cứng (Câu 1–10)</h2>
+          </div>
+          <div class="flex items-center gap-2">
+            <button id="btn-autofill" onclick="autoFillCurrentStep()" class="text-xs font-semibold px-3 py-1.5 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 border border-slate-300 transition">
+              ⚡ Chọn nhanh ngẫu nhiên bước này
+            </button>
+          </div>
+        </div>
+        <div class="w-full bg-slate-100 h-2.5 rounded-full overflow-hidden">
+          <div id="progress-bar" class="bg-blue-600 h-full transition-all duration-300" style="width: 25%"></div>
+        </div>
+        <div class="flex justify-between text-xs text-slate-500 mt-2">
+          <span id="answered-counter">Đã trả lời: 0 / 30 câu</span>
+          <span>Thang điểm: 1 (Rất không đúng) → 5 (Rất đúng với tôi)</span>
+        </div>
+      </div>
+
+      <!-- Questions Container (Steps 1-3) -->
+      <div id="questions-container" class="space-y-4"></div>
+
+      <!-- Preferences Container (Step 4) -->
+      <div id="preferences-container" class="hidden bg-white rounded-2xl p-6 border border-slate-200 shadow-sm space-y-6">
+        <div>
+          <h3 class="text-lg font-bold text-slate-900">Thông tin Thí sinh & Nguyện vọng Xét tuyển</h3>
+          <p class="text-sm text-slate-500 mt-0.5">Giúp hệ thống lọc chính xác tổ hợp môn và đặc thù trường đào tạo phù hợp với định hướng của bạn.</p>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div>
+            <label class="block text-sm font-semibold text-slate-700 mb-1">Họ và tên (tùy chọn)</label>
+            <input id="input-fullname" type="text" placeholder="Ví dụ: Nguyễn Minh Khôi" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 focus:outline-none focus:ring-2 focus:ring-blue-500 text-sm" />
+          </div>
+          <div>
+            <label class="block text-sm font-semibold text-slate-700 mb-1">Trường THPT / Lớp (tùy chọn)</label>
+            <input id="input-school" type="text" placeholder="Ví dụ: 12A1 - THPT Cầu Giấy" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 focus:outline-none focus:ring-2 focus:ring-blue-500 text-sm" />
+          </div>
+        </div>
+
+        <div>
+          <label class="block text-sm font-semibold text-slate-700 mb-2">1. Tổ hợp xét tuyển / Kỳ thi riêng bạn tự tin nhất (có thể chọn nhiều):</label>
+          <div class="grid grid-cols-2 sm:grid-cols-3 gap-2.5" id="exam-group-options">
+            <label class="flex items-center gap-2.5 p-3 rounded-xl border border-slate-200 cursor-pointer hover:bg-blue-50/50">
+              <input type="checkbox" value="A00" checked class="w-4 h-4 text-blue-600 rounded" />
+              <span class="text-sm font-medium"><strong>A00</strong> (Toán, Lý, Hóa)</span>
+            </label>
+            <label class="flex items-center gap-2.5 p-3 rounded-xl border border-slate-200 cursor-pointer hover:bg-blue-50/50">
+              <input type="checkbox" value="A01" checked class="w-4 h-4 text-blue-600 rounded" />
+              <span class="text-sm font-medium"><strong>A01</strong> (Toán, Lý, Anh)</span>
+            </label>
+            <label class="flex items-center gap-2.5 p-3 rounded-xl border border-slate-200 cursor-pointer hover:bg-blue-50/50">
+              <input type="checkbox" value="C01" class="w-4 h-4 text-blue-600 rounded" />
+              <span class="text-sm font-medium"><strong>C01</strong> (Văn, Toán, Lý)</span>
+            </label>
+            <label class="flex items-center gap-2.5 p-3 rounded-xl border border-slate-200 cursor-pointer hover:bg-blue-50/50">
+              <input type="checkbox" value="D01" class="w-4 h-4 text-blue-600 rounded" />
+              <span class="text-sm font-medium"><strong>D01</strong> (Toán, Văn, Anh)</span>
+            </label>
+            <label class="flex items-center gap-2.5 p-3 rounded-xl border border-slate-200 cursor-pointer hover:bg-blue-50/50">
+              <input type="checkbox" value="D07" class="w-4 h-4 text-blue-600 rounded" />
+              <span class="text-sm font-medium"><strong>D07</strong> (Toán, Hóa, Anh)</span>
+            </label>
+            <label class="flex items-center gap-2.5 p-3 rounded-xl border border-slate-200 cursor-pointer hover:bg-blue-50/50">
+              <input type="checkbox" value="TSA/HSA" class="w-4 h-4 text-blue-600 rounded" />
+              <span class="text-sm font-medium"><strong>TSA / HSA</strong> (ĐGTD / ĐGNL)</span>
+            </label>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div>
+            <label class="block text-sm font-semibold text-slate-700 mb-1.5">2. Phong cách môi trường đào tạo ưu tiên:</label>
+            <select id="select-env" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 bg-white text-sm focus:outline-none focus:ring-2 focus:ring-blue-500">
+              <option value="all">Linh hoạt mọi môi trường đào tạo</option>
+              <option value="research">Nghiên cứu chuyên sâu, hàn lâm, chuẩn quốc tế</option>
+              <option value="practice">Thực hành xưởng máy, gắn kết doanh nghiệp</option>
+              <option value="discipline">Kỷ luật chuẩn mực, đặc thù kỹ thuật - quốc phòng - an ninh</option>
+              <option value="balanced">Năng động, cân bằng công nghệ - quản trị - sáng tạo</option>
+            </select>
+          </div>
+          <div>
+            <label class="block text-sm font-semibold text-slate-700 mb-1.5">3. Mục tiêu điểm chuẩn & Học phí:</label>
+            <select id="select-tier" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 bg-white text-sm focus:outline-none focus:ring-2 focus:ring-blue-500">
+              <option value="all">Tất cả các phân khúc trường</option>
+              <option value="top">Top đầu cạnh tranh cao (26 – 29+ điểm)</option>
+              <option value="mid">Khá giỏi, cơ hội trúng tuyển rộng (22 – 26 điểm)</option>
+              <option value="affordable">Học phí thấp / Miễn học phí hệ đặc thù</option>
+            </select>
+          </div>
+        </div>
+      </div>
+
+      <!-- Navigation Buttons -->
+      <div class="flex items-center justify-between pt-2">
+        <button id="btn-prev" onclick="prevStep()" class="px-5 py-2.5 rounded-xl border border-slate-300 bg-white hover:bg-slate-50 text-slate-700 font-semibold text-sm transition">
+          ← Quay lại
+        </button>
+        <div id="validation-msg" class="text-xs sm:text-sm font-medium text-rose-600 hidden">
+          Vui lòng hoàn thành tất cả các câu hỏi ở bước này trước khi tiếp tục.
+        </div>
+        <button id="btn-next" onclick="nextStep()" class="px-6 py-2.5 rounded-xl bg-blue-700 hover:bg-blue-800 text-white font-bold text-sm shadow-md transition">
+          Tiếp theo →
+        </button>
+      </div>
+    </section>
+
+    <!-- ==================== SCREEN 3: RESULTS DASHBOARD ==================== -->
+    <section id="screen-result" class="hidden space-y-6">
+      <!-- Action Bar -->
+      <div class="bg-white rounded-2xl p-4 border border-slate-200 shadow-sm flex flex-wrap items-center justify-between gap-3 no-print">
+        <div class="flex items-center gap-2">
+          <button onclick="retakeQuiz()" class="px-4 py-2 rounded-xl border border-slate-300 hover:bg-slate-50 text-slate-700 font-semibold text-xs sm:text-sm transition">
+            ↺ Làm lại bài trắc nghiệm
+          </button>
+          <span id="sync-status-text" class="text-xs font-medium text-slate-500"></span>
+        </div>
+        <div class="flex flex-wrap items-center gap-2">
+          <button id="btn-export-png" onclick="exportResultImage()" class="px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs sm:text-sm shadow-sm transition flex items-center gap-1.5">
+            <span>📸 Tải ảnh kết quả (PNG)</span>
+          </button>
+          <button onclick="window.print()" class="px-4 py-2 rounded-xl bg-slate-800 hover:bg-slate-900 text-white font-semibold text-xs sm:text-sm transition">
+            🖨 In / Lưu PDF
+          </button>
+        </div>
+      </div>
+
+      <!-- CAPTURE AREA FOR PNG EXPORT -->
+      <div id="result-capture-area" class="space-y-6 bg-slate-50 p-1 sm:p-2 rounded-3xl">
+        <!-- Archetype Banner -->
+        <div class="gradient-hero rounded-3xl p-6 sm:p-8 text-white shadow-lg">
+          <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
+            <div class="space-y-2">
+              <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/15 text-amber-300 text-xs font-bold uppercase tracking-wider">
+                HÌNH MẪU KỸ SƯ NỔI BẬT
+              </div>
+              <h2 id="res-archetype-title" class="text-2xl sm:text-3xl font-extrabold">Kiến trúc sư Hệ thống & Trí tuệ Nhân tạo</h2>
+              <p id="res-archetype-desc" class="text-slate-200 text-sm sm:text-base max-w-2xl leading-relaxed"></p>
+            </div>
+            <div class="bg-white/10 border border-white/20 rounded-2xl p-4 min-w-[220px] text-xs space-y-1.5">
+              <div class="text-sky-200 font-semibold">HỒ SƠ ĐÁNH GIÁ</div>
+              <div>Thí sinh: <strong id="res-student-name" class="text-white">Thí sinh ẩn danh</strong></div>
+              <div>Đơn vị: <strong id="res-student-school" class="text-white">THPT</strong></div>
+              <div>Tổ hợp: <strong id="res-exam-groups" class="text-amber-300">A00, A01</strong></div>
+              <div>Ngày đánh giá: <strong id="res-date" class="text-white"></strong></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Radar Chart & 10 Indicators Ranking -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+          <div class="lg:col-span-6 bg-white rounded-2xl p-6 border border-slate-200 shadow-sm flex flex-col justify-between">
+            <div>
+              <h3 class="font-bold text-slate-900 text-lg">Biểu đồ Radar 10 Chỉ số Năng lực & Sở thích</h3>
+              <p class="text-xs text-slate-500 mt-0.5">Phân bố điểm chuẩn hóa theo thang 100% trên 10 trục định hướng kỹ thuật</p>
+            </div>
+            <div class="relative w-full h-[340px] sm:h-[380px] my-4 flex items-center justify-center">
+              <canvas id="radarChart"></canvas>
+            </div>
+            <div class="text-xs text-slate-500 bg-slate-50 p-3 rounded-xl border border-slate-100">
+              <strong>Ghi chú phân tích:</strong> Đỉnh nhọn trên biểu đồ thể hiện vùng năng lực & hứng thú tự nhiên mạnh nhất, là cơ sở chọn chuyên ngành mũi nhọn.
+            </div>
+          </div>
+
+          <div class="lg:col-span-6 bg-white rounded-2xl p-6 border border-slate-200 shadow-sm">
+            <h3 class="font-bold text-slate-900 text-lg mb-1">Bảng Xếp hạng Chi tiết 10 Chỉ số</h3>
+            <p class="text-xs text-slate-500 mb-4">Sắp xếp từ chỉ số nổi trội nhất đến chỉ số cần bồi dưỡng thêm</p>
+            <div id="indicators-ranking-list" class="space-y-3"></div>
+          </div>
+        </div>
+
+        <!-- Top 4 Recommended Majors -->
+        <div class="bg-white rounded-2xl p-6 border border-slate-200 shadow-sm">
+          <div class="mb-4">
+            <h3 class="font-bold text-slate-900 text-lg">Top 4 Nhóm ngành Kỹ thuật & Công nghệ Phù hợp Nhất</h3>
+            <p class="text-xs text-slate-500 mt-0.5">Tính toán dựa trên độ khớp giữa 10 chỉ số cá nhân và yêu cầu đặc thù của từng ngành</p>
+          </div>
+          <div id="top-majors-grid" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
+        </div>
+
+        <!-- Top 3 Recommended Universities -->
+        <div class="bg-white rounded-2xl p-6 border border-slate-200 shadow-sm">
+          <div class="mb-4">
+            <h3 class="font-bold text-slate-900 text-lg">Top 3 Trường Đại học / Học viện Đề xuất tại Hà Nội</h3>
+            <p class="text-xs text-slate-500 mt-0.5">Tối ưu theo nhóm ngành thế mạnh, tổ hợp xét tuyển và môi trường đào tạo bạn đã chọn</p>
+          </div>
+          <div id="top-universities-grid" class="grid grid-cols-1 md:grid-cols-3 gap-4"></div>
+        </div>
+      </div>
+
+      <!-- Interactive Comparison Table for all 10 Universities -->
+      <div class="bg-white rounded-2xl p-6 border border-slate-200 shadow-sm no-print">
+        <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-5">
+          <div>
+            <h3 class="font-bold text-slate-900 text-lg">Bảng Tra cứu & So sánh Nhanh 10 Trường Kỹ thuật Hà Nội</h3>
+            <p class="text-xs text-slate-500 mt-0.5">Lọc theo nhóm ngành hoặc đặc thù môi trường đào tạo để cân nhắc nguyện vọng</p>
+          </div>
+          <div class="flex flex-wrap gap-2">
+            <select id="filter-major-group" onchange="renderUniversityTable()" class="px-3 py-2 rounded-xl border border-slate-300 text-xs sm:text-sm bg-slate-50 font-medium">
+              <option value="all">Tất cả nhóm ngành</option>
+              <option value="it">CNTT, AI & An toàn thông tin</option>
+              <option value="ee">Điện tử, Viễn thông & Tự động hóa</option>
+              <option value="mech">Cơ khí, Cơ điện tử & Ô tô</option>
+              <option value="energy">Điện lực, Năng lượng & Môi trường</option>
+              <option value="civil">Xây dựng, Kiến trúc & Giao thông</option>
+            </select>
+            <select id="filter-uni-style" onchange="renderUniversityTable()" class="px-3 py-2 rounded-xl border border-slate-300 text-xs sm:text-sm bg-slate-50 font-medium">
+              <option value="all">Mọi đặc thù đào tạo</option>
+              <option value="research">Nghiên cứu hàn lâm / Top đầu</option>
+              <option value="practice">Thực hành ứng dụng cao</option>
+              <option value="discipline">Kỷ luật quân đội / Cơ yếu</option>
+              <option value="balanced">Đa ngành / Học phí hợp lý</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="overflow-x-auto">
+          <table class="w-full text-left border-collapse text-xs sm:text-sm">
+            <thead>
+              <tr class="bg-slate-100 text-slate-700 border-b border-slate-200">
+                <th class="py-3 px-3 font-bold rounded-tl-xl">Trường / Học viện</th>
+                <th class="py-3 px-3 font-bold">Thế mạnh đào tạo nổi bật</th>
+                <th class="py-3 px-3 font-bold">Tổ hợp chính</th>
+                <th class="py-3 px-3 font-bold">Đặc thù & Học phí</th>
+                <th class="py-3 px-3 font-bold text-right rounded-tr-xl">Độ hợp</th>
+              </tr>
+            </thead>
+            <tbody id="uni-comparison-tbody" class="divide-y divide-slate-200"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Footer -->
+  <footer class="bg-white border-t border-slate-200 py-5 px-4 text-center text-xs text-slate-500 no-print">
+    <div class="max-w-6xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-2">
+      <span>© 2026 TechPath VN Pro — Công cụ Hỗ trợ Tư vấn Hướng nghiệp Khối ngành Kỹ thuật & Công nghệ.</span>
+      <button onclick="openSheetsModal()" class="text-blue-600 hover:underline font-medium">Cài đặt Google Sheets Webhook</button>
+    </div>
+  </footer>
+
+  <!-- Modal: Google Sheets Configuration -->
+  <div id="sheets-modal" class="fixed inset-0 bg-slate-900/50 backdrop-blur-sm z-50 hidden flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl max-w-lg w-full p-6 shadow-2xl space-y-4">
+      <div class="flex items-center justify-between">
+        <h3 class="font-bold text-slate-900 text-lg">Cấu hình Lưu Kết quả về Google Sheets</h3>
+        <button onclick="closeSheetsModal()" class="text-slate-400 hover:text-slate-700 text-xl font-bold">&times;</button>
+      </div>
+      <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">
+        Dán đường dẫn <strong>Web App URL (đuôi /exec)</strong> từ Google Apps Script để tự động ghi nhận kết quả mỗi khi có người hoàn thành bài trắc nghiệm.
+      </p>
+      <div>
+        <label class="block text-xs font-bold text-slate-700 mb-1">Google Apps Script Webhook URL:</label>
+        <input id="modal-webhook-input" type="url" placeholder="https://script.google.com/macros/s/.../exec" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-xs sm:text-sm focus:outline-none focus:ring-2 focus:ring-blue-500" />
+      </div>
+      <div class="flex items-center justify-end gap-2 pt-2">
+        <button onclick="resetDefaultWebhook()" class="px-3.5 py-2 rounded-xl border border-slate-300 text-xs font-semibold text-slate-600 hover:bg-slate-50">
+          Khôi phục mặc định
+        </button>
+        <button onclick="saveWebhookUrl()" class="px-4 py-2 rounded-xl bg-blue-700 hover:bg-blue-800 text-white text-xs sm:text-sm font-bold">
+          Lưu cấu hình
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // =========================================================================
+    // 1. CẤU HÌNH GOOGLE SHEETS WEBHOOK (ĐÃ GẮN SẴN URL CỦA BẠN)
+    // =========================================================================
+    const DEFAULT_SHEETS_WEBHOOK_URL = 'https://script.google.com/macros/s/AKfycbxHTSrsCqlr_BTc3TzxJfgXpaOHAWxQmKncFGq6JsaDp0TukjJ_KdVAfmIUumwY0pwi/exec';
+
+    function getWebhookUrl() {
+      const saved = localStorage.getItem('techpath_sheets_webhook');
+      if (saved && saved.startsWith('https://script.google.com/')) return saved;
+      return DEFAULT_SHEETS_WEBHOOK_URL;
+    }
+
+    // =========================================================================
+    // 2. DỮ LIỆU 10 CHỈ SỐ NĂNG LỰC & SỞ THÍCH
+    // =========================================================================
+    const INDICATORS = [
+      { id: 'logic',      name: 'Tư duy Logic & Lập trình',        short: 'Logic & Code',   color: '#2563eb' },
+      { id: 'math',       name: 'Nền tảng Toán - Lý & Mô hình',    short: 'Toán - Lý',      color: '#0284c7' },
+      { id: 'hardware',   name: 'Phần cứng, Điện tử & Cơ khí',     short: 'Phần cứng',      color: '#d97706' },
+      { id: 'security',   name: 'An toàn Thông tin & Mật mã',      short: 'An ninh mạng',   color: '#4f46e5' },
+      { id: 'research',   name: 'Nghiên cứu Khoa học & AI',        short: 'Nghiên cứu AI',  color: '#7c3aed' },
+      { id: 'infra',      name: 'Hạ tầng Xây dựng & Giao thông',   short: 'Hạ tầng XD',     color: '#0d9488' },
+      { id: 'energy',     name: 'Năng lượng, Điện & Tài nguyên',   short: 'Năng lượng',     color: '#059669' },
+      { id: 'discipline', name: 'Tác phong Kỷ luật & Hệ thống',    short: 'Kỷ luật',        color: '#dc2626' },
+      { id: 'teamwork',   name: 'Làm việc Nhóm & Quản lý Dự án',   short: 'Quản lý DA',     color: '#ea580c' },
+      { id: 'product',    name: 'Tư duy Sản phẩm & Đổi mới',       short: 'Sản phẩm',       color: '#db2777' }
+    ];
+
+    // =========================================================================
+    // 3. BỘ 30 CÂU HỎI ĐÁNH GIÁ TOÀN DIỆN (3 CÂU / CHỈ SỐ)
+    // =========================================================================
+    const QUESTIONS = [
+      // Bước 1: Câu 1 - 10
+      { id: 1,  dim: 'logic',      text: 'Tôi thích chia nhỏ một bài toán phức tạp thành các bước quy trình rõ ràng để máy tính có thể tự động xử lý.' },
+      { id: 2,  dim: 'math',       text: 'Tôi cảm thấy hứng thú khi dùng công thức Toán học hoặc định luật Vật lý để giải thích hiện tượng thực tế.' },
+      { id: 3,  dim: 'hardware',   text: 'Tôi thích tháo lắp, tìm hiểu cấu tạo bên trong của mạch điện tử, cảm biến, động cơ hoặc thiết bị cơ khí.' },
+      { id: 4,  dim: 'security',   text: 'Tôi tò mò về cách tin tặc tấn công hệ thống và muốn biết cách mã hóa, bảo vệ dữ liệu an toàn.' },
+      { id: 5,  dim: 'research',   text: 'Tôi kiên nhẫn đọc tài liệu chuyên sâu, thử nghiệm nhiều giả thuyết để tìm ra thuật toán hoặc vật liệu tối ưu hơn.' },
+      { id: 6,  dim: 'infra',      text: 'Khi nhìn những cây cầu lớn, tòa nhà cao tầng hay tuyến đường sắt đô thị, tôi hay chú ý đến kết cấu chịu lực của chúng.' },
+      { id: 7,  dim: 'energy',     text: 'Tôi quan tâm đến lưới điện thông minh, năng lượng tái tạo (điện mặt trời, điện gió) hoặc khai thác bền vững tài nguyên.' },
+      { id: 8,  dim: 'discipline', text: 'Tôi làm việc hiệu quả nhất trong môi trường có quy chuẩn chặt chẽ, giờ giấc nghiêm túc và tính trách nhiệm cao.' },
+      { id: 9,  dim: 'teamwork',   text: 'Tôi thường chủ động đứng ra điều phối công việc, phân chia nhiệm vụ và kết nối các thành viên khi làm bài tập nhóm.' },
+      { id: 10, dim: 'product',    text: 'Tôi không chỉ muốn tạo ra công nghệ chạy được mà còn muốn biến nó thành sản phẩm hữu ích, dễ dùng cho nhiều người.' },
+
+      // Bước 2: Câu 11 - 20
+      { id: 11, dim: 'logic',      text: 'Tôi có thể ngồi hàng giờ để tìm lỗi sai (debug) trong một đoạn mã hoặc một chuỗi suy luận logic mà không dễ bỏ cuộc.' },
+      { id: 12, dim: 'math',       text: 'Tôi tự tin với khả năng tính toán đại số, giải tích, xác suất thống kê và tư duy không gian hình học.' },
+      { id: 13, dim: 'hardware',   text: 'Tôi hứng thú với việc lập trình nhúng cho vi điều khiển (như Arduino, ESP32) để điều khiển robot hoặc thiết bị IoT.' },
+      { id: 14, dim: 'security',   text: 'Tôi có thói quen cẩn trọng cao độ với quyền riêng tư số, kiểm tra kỹ các lỗ hổng và rủi ro trước khi vận hành hệ thống.' },
+      { id: 15, dim: 'research',   text: 'Tôi hứng thú với Trí tuệ nhân tạo (AI), Học máy (Machine Learning) và cách máy tính học từ dữ liệu lớn.' },
+      { id: 16, dim: 'infra',      text: 'Tôi thích các công việc gắn với quy hoạch đô thị, thiết kế bản vẽ kỹ thuật CAD/BIM hoặc giám sát thi công công trình.' },
+      { id: 17, dim: 'energy',     text: 'Tôi muốn tìm hiểu cách vận hành nhà máy điện, hệ thống truyền tải cao áp hoặc công nghệ xử lý môi trường công nghiệp.' },
+      { id: 18, dim: 'discipline', text: 'Tôi sẵn sàng tuân thủ các quy trình kiểm thử nghiêm ngặt, nơi một sai số nhỏ cũng không được phép xảy ra.' },
+      { id: 19, dim: 'teamwork',   text: 'Tôi giao tiếp rõ ràng, biết lắng nghe ý kiến trái chiều và dung hòa được người thiên về kỹ thuật với người thiên về kinh doanh.' },
+      { id: 20, dim: 'product',    text: 'Tôi hay quan sát những bất tiện trong cuộc sống hằng ngày và nảy ra ý tưởng ứng dụng công nghệ để giải quyết.' },
+
+      // Bước 3: Câu 21 - 30
+      { id: 21, dim: 'logic',      text: 'Tôi thích các trò chơi trí tuệ, giải đố thuật toán, cờ vua hoặc tối ưu hóa đường đi ngắn nhất.' },
+      { id: 22, dim: 'math',       text: 'Khi học Vật lý (Cơ học, Điện từ học, Quang học), tôi hiểu bản chất hiện tượng khá nhanh thay vì chỉ học thuộc công thức.' },
+      { id: 23, dim: 'hardware',   text: 'Tôi thích làm việc tại phòng thí nghiệm thực hành, xưởng chế tạo cơ khí hơn là chỉ ngồi làm việc thuần túy trên giấy tờ.' },
+      { id: 24, dim: 'security',   text: 'Tôi hứng thú với lĩnh vực mật mã học, điều tra số (Digital Forensics) và bảo vệ hạ tầng mạng quốc gia.' },
+      { id: 25, dim: 'research',   text: 'Tôi có định hướng học lên bậc cao hơn (Thạc sĩ, Tiến sĩ) hoặc làm việc trong các trung tâm R&D của tập đoàn công nghệ.' },
+      { id: 26, dim: 'infra',      text: 'Tôi thích công việc có tính thực địa cao, kết hợp giữa tính toán kết cấu trên máy tính và triển khai ngoài hiện trường.' },
+      { id: 27, dim: 'energy',     text: 'Tôi quan tâm đến bài toán tiết kiệm năng lượng, tự động hóa lưới điện hoặc công nghệ địa chất - khoáng sản hiện đại.' },
+      { id: 28, dim: 'discipline', text: 'Tôi giữ được sự bình tĩnh, bản lĩnh và tuân thủ đúng quy trình xử lý khi hệ thống gặp sự cố khẩn cấp.' },
+      { id: 29, dim: 'teamwork',   text: 'Tôi có khả năng thuyết trình ý tưởng kỹ thuật phức tạp thành ngôn ngữ dễ hiểu cho người không chuyên.' },
+      { id: 30, dim: 'product',    text: 'Tôi quan tâm đến xu hướng khởi nghiệp công nghệ (Tech Startup), trải nghiệm người dùng (UI/UX) và giá trị thương mại của giải pháp.' }
+    ];
+
+    // =========================================================================
+    // 4. DANH MỤC 11 NHÓM NGÀNH KỸ THUẬT & CÔNG NGHỆ
+    // =========================================================================
+    const MAJORS = [
+      {
+        id: 'cs_ai',
+        name: 'Khoa học Máy tính & Trí tuệ Nhân tạo (AI)',
+        group: 'it',
+        exams: ['A00', 'A01', 'TSA/HSA'],
+        weights: { logic: 0.32, research: 0.30, math: 0.23, product: 0.15 },
+        unis: ['HUST', 'UET', 'MTA', 'PTIT']
+      },
+      {
+        id: 'infosec',
+        name: 'An toàn Thông tin & Kỹ thuật Mật mã',
+        group: 'it',
+        exams: ['A00', 'A01', 'D01', 'TSA/HSA'],
+        weights: { security: 0.38, logic: 0.25, discipline: 0.22, math: 0.15 },
+        unis: ['KMA', 'MTA', 'HUST', 'PTIT', 'UET']
+      },
+      {
+        id: 'se_is',
+        name: 'Kỹ thuật Phần mềm & Hệ thống Thông tin',
+        group: 'it',
+        exams: ['A00', 'A01', 'D01', 'TSA/HSA'],
+        weights: { logic: 0.30, product: 0.28, teamwork: 0.24, security: 0.18 },
+        unis: ['UET', 'PTIT', 'HUST', 'HaUI', 'KMA']
+      },
+      {
+        id: 'ece_chip',
+        name: 'Kỹ thuật Điện tử - Viễn thông & Thiết kế Vi mạch',
+        group: 'ee',
+        exams: ['A00', 'A01', 'TSA/HSA'],
+        weights: { hardware: 0.34, math: 0.28, research: 0.20, logic: 0.18 },
+        unis: ['HUST', 'UET', 'PTIT', 'MTA', 'HaUI']
+      },
+      {
+        id: 'automation',
+        name: 'Kỹ thuật Điều khiển & Tự động hóa / Robot',
+        group: 'ee',
+        exams: ['A00', 'A01', 'TSA/HSA'],
+        weights: { hardware: 0.34, logic: 0.26, math: 0.22, discipline: 0.18 },
+        unis: ['HUST', 'MTA', 'HaUI', 'EPU', 'UTC']
+      },
+      {
+        id: 'mechatronics',
+        name: 'Kỹ thuật Cơ khí, Cơ điện tử & Kỹ thuật Ô tô',
+        group: 'mech',
+        exams: ['A00', 'A01', 'C01'],
+        weights: { hardware: 0.36, math: 0.24, product: 0.20, teamwork: 0.20 },
+        unis: ['HUST', 'HaUI', 'UTC', 'MTA', 'HUMG']
+      },
+      {
+        id: 'power_energy',
+        name: 'Kỹ thuật Điện, Năng lượng Tái tạo & Hệ thống Điện',
+        group: 'energy',
+        exams: ['A00', 'A01', 'D07'],
+        weights: { energy: 0.40, hardware: 0.24, math: 0.20, discipline: 0.16 },
+        unis: ['EPU', 'HUST', 'HaUI', 'HUMG', 'MTA']
+      },
+      {
+        id: 'civil_bim',
+        name: 'Kỹ thuật Xây dựng, Kết cấu & Quản lý Dự án Hạ tầng',
+        group: 'civil',
+        exams: ['A00', 'A01', 'C01'],
+        weights: { infra: 0.40, teamwork: 0.24, math: 0.20, discipline: 0.16 },
+        unis: ['HUCE', 'UTC', 'MTA', 'HUMG']
+      },
+      {
+        id: 'transport_logistics',
+        name: 'Kỹ thuật Giao thông Thông minh & Công nghệ Logistics',
+        group: 'civil',
+        exams: ['A00', 'A01', 'D01', 'D07'],
+        weights: { infra: 0.30, teamwork: 0.28, product: 0.22, logic: 0.20 },
+        unis: ['UTC', 'HUCE', 'HaUI']
+      },
+      {
+        id: 'geo_env',
+        name: 'Kỹ thuật Địa chất, Tài nguyên Mỏ & Công nghệ Môi trường',
+        group: 'energy',
+        exams: ['A00', 'A01', 'D07'],
+        weights: { energy: 0.34, infra: 0.28, research: 0.20, discipline: 0.18 },
+        unis: ['HUMG', 'HUCE', 'HUST', 'EPU']
+      },
+      {
+        id: 'tech_mgmt',
+        name: 'Quản lý Công nghiệp & Kinh tế Kỹ thuật Số',
+        group: 'it',
+        exams: ['A00', 'A01', 'D01'],
+        weights: { teamwork: 0.34, product: 0.32, logic: 0.18, energy: 0.16 },
+        unis: ['HUST', 'PTIT', 'HaUI', 'EPU', 'UTC']
+      }
+    ];
+
+    // =========================================================================
+    // 5. DỮ LIỆU 10 TRƯỜNG ĐẠI HỌC & HỌC VIỆN KỸ THUẬT TRỌNG ĐIỂM TẠI HÀ NỘI
+    // =========================================================================
+    const UNIVERSITIES = [
+      {
+        code: 'HUST',
+        name: 'Đại học Bách khoa Hà Nội',
+        groups: ['it', 'ee', 'mech', 'energy'],
+        style: 'research',
+        tier: 'top',
+        exams: ['A00', 'A01', 'TSA/HSA'],
+        strengths: 'Trường kỹ thuật số 1 Việt Nam; thế mạnh toàn diện về AI, Vi mạch bán dẫn, Tự động hóa, Cơ điện tử và Kỹ thuật Điện.',
+        tuitionNote: 'Top đầu điểm chuẩn (26–29+); xét tuyển mạnh bằng kỳ thi Đánh giá tư duy (TSA).',
+        weights: { research: 0.24, math: 0.24, logic: 0.20, hardware: 0.18, energy: 0.14 }
+      },
+      {
+        code: 'UET',
+        name: 'Trường ĐH Công nghệ - ĐHQGHN',
+        groups: ['it', 'ee'],
+        style: 'research',
+        tier: 'top',
+        exams: ['A00', 'A01', 'TSA/HSA'],
+        strengths: 'Đỉnh cao về Khoa học Máy tính, Trí tuệ Nhân tạo, Công nghệ Hàng không Vũ trụ và Thiết kế Vi mạch chuẩn quốc tế.',
+        tuitionNote: 'Top đầu điểm chuẩn; môi trường nghiên cứu tinh hoa, xét tuyển kết hợp ĐGNL (HSA).',
+        weights: { research: 0.28, logic: 0.28, math: 0.22, product: 0.12, security: 0.10 }
+      },
+      {
+        code: 'MTA',
+        name: 'Học viện Kỹ thuật Quân sự',
+        groups: ['it', 'ee', 'mech', 'civil'],
+        style: 'discipline',
+        tier: 'affordable',
+        exams: ['A00', 'A01'],
+        strengths: 'Đào tạo kỹ sư chất lượng cao về Vũ khí, Radar, Tự động hóa, An toàn thông tin, Xây dựng công trình quốc phòng & dân sự.',
+        tuitionNote: 'Hệ quân sự miễn 100% học phí, bao ăn ở & đảm bảo việc làm; hệ dân sự kỷ luật cao.',
+        weights: { discipline: 0.34, hardware: 0.22, math: 0.18, security: 0.14, infra: 0.12 }
+      },
+      {
+        code: 'KMA',
+        name: 'Học viện Kỹ thuật Mật mã',
+        groups: ['it', 'ee'],
+        style: 'discipline',
+        tier: 'affordable',
+        exams: ['A00', 'A01', 'D01'],
+        strengths: 'Cơ sở đào tạo đầu ngành cả nước về An toàn thông tin, Mật mã học, An ninh mạng và Công nghệ thông tin.',
+        tuitionNote: 'Hệ cơ yếu được đài thọ học phí & bố trí công tác; hệ đóng học phí mức hợp lý, đầu ra săn đón.',
+        weights: { security: 0.38, discipline: 0.26, logic: 0.22, math: 0.14 }
+      },
+      {
+        code: 'PTIT',
+        name: 'Học viện Công nghệ Bưu chính Viễn thông',
+        groups: ['it', 'ee'],
+        style: 'balanced',
+        tier: 'top',
+        exams: ['A00', 'A01', 'D01', 'TSA/HSA'],
+        strengths: 'Trực thuộc Bộ TT&TT; cực mạnh về Kỹ thuật Phần mềm, An toàn thông tin, Công nghệ Đa phương tiện và Viễn thông số.',
+        tuitionNote: 'Môi trường năng động, gắn chặt với các tập đoàn viễn thông - công nghệ lớn (Viettel, VNPT, FPT).',
+        weights: { logic: 0.26, product: 0.26, security: 0.20, teamwork: 0.16, hardware: 0.12 }
+      },
+      {
+        code: 'HaUI',
+        name: 'Trường Đại học Công nghiệp Hà Nội',
+        groups: ['it', 'ee', 'mech', 'energy'],
+        style: 'practice',
+        tier: 'mid',
+        exams: ['A00', 'A01', 'C01', 'D01'],
+        strengths: 'Mô hình đại học thông minh định hướng ứng dụng; nổi bật về Cơ khí, Công nghệ Ô tô, Tự động hóa và CNTT.',
+        tuitionNote: 'Tỷ lệ thực hành xưởng cao, hợp tác doanh nghiệp Nhật - Hàn dày đặc, điểm chuẩn 23–26.5.',
+        weights: { hardware: 0.30, teamwork: 0.24, product: 0.22, logic: 0.14, energy: 0.10 }
+      },
+      {
+        code: 'EPU',
+        name: 'Trường Đại học Điện lực',
+        groups: ['energy', 'ee', 'it'],
+        style: 'practice',
+        tier: 'mid',
+        exams: ['A00', 'A01', 'D01', 'D07'],
+        strengths: 'Đơn vị chuyên sâu hàng đầu về Hệ thống Điện, Năng lượng tái tạo, Tự động hóa lưới điện và Quản lý Năng lượng.',
+        tuitionNote: 'Gắn kết chặt với Tập đoàn Điện lực Việt Nam (EVN), cơ hội việc làm ngành điện & năng lượng ổn định.',
+        weights: { energy: 0.40, hardware: 0.24, discipline: 0.18, math: 0.18 }
+      },
+      {
+        code: 'HUCE',
+        name: 'Trường Đại học Xây dựng Hà Nội',
+        groups: ['civil', 'energy'],
+        style: 'research',
+        tier: 'mid',
+        exams: ['A00', 'A01', 'C01'],
+        strengths: 'Trường đầu ngành về Xây dựng Dân dụng & Công nghiệp, Cầu đường, Kiến trúc, Công nghệ BIM và Kỹ thuật Môi trường.',
+        tuitionNote: 'Học phí công lập hợp lý, nền tảng tính toán kết cấu vững chắc, nhiều chương trình kỹ sư chất lượng cao.',
+        weights: { infra: 0.42, math: 0.22, teamwork: 0.20, discipline: 0.16 }
+      },
+      {
+        code: 'UTC',
+        name: 'Trường Đại học Giao thông Vận tải',
+        groups: ['civil', 'mech', 'it'],
+        style: 'balanced',
+        tier: 'mid',
+        exams: ['A00', 'A01', 'C01', 'D01', 'D07'],
+        strengths: 'Thế mạnh về Công trình Giao thông, Đường sắt tốc độ cao, Kỹ thuật Ô tô, Tự động hóa và Logistics thông minh.',
+        tuitionNote: 'Đón đầu làn sóng đầu tư hạ tầng giao thông trọng điểm quốc gia; điểm chuẩn vừa sức (21–25.5).',
+        weights: { infra: 0.34, hardware: 0.24, teamwork: 0.24, product: 0.18 }
+      },
+      {
+        code: 'HUMG',
+        name: 'Trường Đại học Mỏ - Địa chất',
+        groups: ['energy', 'civil', 'it'],
+        style: 'affordable',
+        tier: 'affordable',
+        exams: ['A00', 'A01', 'C01', 'D01', 'D07'],
+        strengths: 'Đầu ngành về Địa chất, Dầu khí, Trắc địa - Bản đồ số (GIS), Kỹ thuật Môi trường, Cơ điện và Công nghệ Thông tin địa học.',
+        tuitionNote: 'Học phí thấp, nhiều học bổng doanh nghiệp khoáng sản - năng lượng, cơ hội trúng tuyển rộng mở.',
+        weights: { energy: 0.34, infra: 0.28, research: 0.20, discipline: 0.18 }
+      }
+    ];
+
+    // =========================================================================
+    // 6. STATE & WIZARD LOGIC
+    // =========================================================================
+    let currentStep = 1; // 1, 2, 3 (10 questions each), 4 (preferences)
+    let answers = {};    // { questionId: 1..5 }
+    let radarChartInstance = null;
+    let computedResult = null;
+
+    function goHome() {
+      document.getElementById('screen-intro').classList.remove('hidden');
+      document.getElementById('screen-quiz').classList.add('hidden');
+      document.getElementById('screen-result').classList.add('hidden');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function startQuiz() {
+      currentStep = 1;
+      document.getElementById('screen-intro').classList.add('hidden');
+      document.getElementById('screen-result').classList.add('hidden');
+      document.getElementById('screen-quiz').classList.remove('hidden');
+      renderStep();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function retakeQuiz() {
+      answers = {};
+      startQuiz();
+    }
+
+    function runDemoSample() {
+      // Tạo bộ điểm mẫu thực tế cho học sinh có thiên hướng AI, An ninh mạng & Tự động hóa
+      const samplePattern = [5, 4, 4, 5, 5, 3, 3, 4, 4, 4,  5, 5, 4, 4, 5, 2, 3, 4, 4, 5,  4, 4, 4, 5, 4, 3, 3, 4, 3, 4];
+      QUESTIONS.forEach((q, idx) => {
+        answers[q.id] = samplePattern[idx];
+      });
+      document.getElementById('input-fullname').value = 'Nguyễn Minh Khôi (Bản mẫu)';
+      document.getElementById('input-school').value = '12A1 - THPT Chuyên Hà Nội';
+      calculateAndShowResult(false);
+    }
+
+    function renderStep() {
+      const stepBadge = document.getElementById('step-badge');
+      const stepTitle = document.getElementById('step-title');
+      const progressBar = document.getElementById('progress-bar');
+      const qContainer = document.getElementById('questions-container');
+      const pContainer = document.getElementById('preferences-container');
+      const btnAutofill = document.getElementById('btn-autofill');
+      const btnNext = document.getElementById('btn-next');
+      const validationMsg = document.getElementById('validation-msg');
+
+      validationMsg.classList.add('hidden');
+      stepBadge.textContent = `Bước ${currentStep} / 4`;
+      progressBar.style.width = `${currentStep * 25}%`;
+      updateAnsweredCounter();
+
+      if (currentStep <= 3) {
+        qContainer.classList.remove('hidden');
+        pContainer.classList.add('hidden');
+        btnAutofill.classList.remove('hidden');
+        btnNext.textContent = 'Tiếp theo →';
+
+        const titles = {
+          1: 'Phần 1: Tư duy Nền tảng & Khám phá Kỹ thuật (Câu 1–10)',
+          2: 'Phần 2: Chuyên sâu Công nghệ, Hệ thống & Thực hành (Câu 11–20)',
+          3: 'Phần 3: Phong cách Làm việc, Kỷ luật & Định hướng Sản phẩm (Câu 21–30)'
+        };
+        stepTitle.textContent = titles[currentStep];
+
+        const startIdx = (currentStep - 1) * 10;
+        const slice = QUESTIONS.slice(startIdx, startIdx + 10);
+
+        qContainer.innerHTML = slice.map(q => {
+          const val = answers[q.id] || 0;
+          const dimObj = INDICATORS.find(i => i.id === q.dim);
+          return `
+            <div class="bg-white rounded-2xl p-5 border ${val ? 'border-blue-200' : 'border-slate-200'} shadow-sm transition">
+              <div class="flex items-start justify-between gap-3 mb-3.5">
+                <p class="text-sm sm:text-base font-semibold text-slate-900 leading-snug">
+                  <span class="inline-block px-2 py-0.5 mr-1.5 rounded bg-slate-100 text-slate-700 text-xs font-bold">Câu ${q.id}</span>
+                  ${q.text}
+                </p>
+                <span class="hidden sm:inline-block shrink-0 text-[11px] font-semibold px-2 py-0.5 rounded-full bg-slate-100 text-slate-500">
+                  ${dimObj.short}
+                </span>
+              </div>
+              <div class="grid grid-cols-5 gap-2">
+                ${[1, 2, 3, 4, 5].map(score => {
+                  const labels = ['Rất sai', 'Không đúng', 'Phân vân', 'Khá đúng', 'Rất đúng'];
+                  const isSelected = val === score;
+                  return `
+                    <button type="button" onclick="selectAnswer(${q.id}, ${score})"
+                      class="likert-btn py-2.5 px-1 rounded-xl border text-center flex flex-col items-center justify-center gap-0.5
+                      ${isSelected
+                        ? 'bg-blue-700 text-white border-blue-700 font-bold shadow-sm'
+                        : 'bg-slate-50 hover:bg-blue-50 text-slate-700 border-slate-200'}">
+                      <span class="text-sm sm:text-base font-extrabold">${score}</span>
+                      <span class="text-[10px] sm:text-xs ${isSelected ? 'text-blue-100' : 'text-slate-500'}">${labels[score - 1]}</span>
+                    </button>
+                  `;
+                }).join('')}
+              </div>
+            </div>
+          `;
+        }).join('');
+      } else {
+        qContainer.classList.add('hidden');
+        pContainer.classList.remove('hidden');
+        btnAutofill.classList.add('hidden');
+        stepTitle.textContent = 'Phần 4: Hoàn tất Hồ sơ & Nguyện vọng Xét tuyển';
+        btnNext.textContent = '✨ Xem Kết quả Phân tích';
+      }
+    }
+
+    function selectAnswer(qId, score) {
+      answers[qId] = score;
+      renderStep();
+    }
+
+    function updateAnsweredCounter() {
+      const count = Object.keys(answers).length;
+      document.getElementById('answered-counter').textContent = `Đã trả lời: ${count} / 30 câu`;
+    }
+
+    function autoFillCurrentStep() {
+      if (currentStep > 3) return;
+      const startIdx = (currentStep - 1) * 10;
+      const slice = QUESTIONS.slice(startIdx, startIdx + 10);
+      slice.forEach(q => {
+        answers[q.id] = Math.floor(Math.random() * 4) + 2; // 2..5
+      });
+      renderStep();
+    }
+
+    function prevStep() {
+      if (currentStep > 1) {
+        currentStep--;
+        renderStep();
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      } else {
+        goHome();
+      }
+    }
+
+    function nextStep() {
+      if (currentStep <= 3) {
+        const startIdx = (currentStep - 1) * 10;
+        const slice = QUESTIONS.slice(startIdx, startIdx + 10);
+        const allAnswered = slice.every(q => answers[q.id] >= 1 && answers[q.id] <= 5);
+        if (!allAnswered) {
+          document.getElementById('validation-msg').classList.remove('hidden');
+          return;
+        }
+        currentStep++;
+        renderStep();
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      } else {
+        calculateAndShowResult(true);
+      }
+    }
+
+    // =========================================================================
+    // 7. TÍNH TOÁN 10 CHỈ SỐ, XẾP HẠNG NGÀNH & TRƯỜNG + GỬI GOOGLE SHEETS
+    // =========================================================================
+    function calculateAndShowResult(shouldSyncSheets) {
+      // 1) Tính điểm 10 chỉ số (thang 100)
+      const rawSums = {};
+      const counts = {};
+      INDICATORS.forEach(ind => { rawSums[ind.id] = 0; counts[ind.id] = 0; });
+
+      QUESTIONS.forEach(q => {
+        const val = answers[q.id] || 3;
+        rawSums[q.dim] += val;
+        counts[q.dim] += 1;
+      });
+
+      const scores = {};
+      INDICATORS.forEach(ind => {
+        const maxPossible = counts[ind.id] * 5;
+        scores[ind.id] = Math.round((rawSums[ind.id] / maxPossible) * 100);
+      });
+
+      // Sắp xếp 10 chỉ số từ cao xuống thấp
+      const sortedIndicators = INDICATORS.map(ind => ({
+        ...ind,
+        score: scores[ind.id]
+      })).sort((a, b) => b.score - a.score);
+
+      // 2) Lấy thông tin nguyện vọng
+      const fullName = document.getElementById('input-fullname').value.trim() || 'Thí sinh TechPath';
+      const schoolClass = document.getElementById('input-school').value.trim() || 'THPT';
+      const selectedExams = Array.from(document.querySelectorAll('#exam-group-options input:checked')).map(el => el.value);
+      const examGroups = selectedExams.length ? selectedExams : ['A00', 'A01'];
+      const envStyle = document.getElementById('select-env').value;
+      const tierPref = document.getElementById('select-tier').value;
+
+      // 3) Xác định Hình mẫu Kỹ sư nổi bật
+      const top1 = sortedIndicators[0].id;
+      const top2 = sortedIndicators[1].id;
+      const archetype = determineArchetype(top1, top2);
+
+      // 4) Chấm điểm 11 nhóm ngành
+      const rankedMajors = MAJORS.map(m => {
+        let baseScore = 0;
+        Object.entries(m.weights).forEach(([dim, w]) => {
+          baseScore += (scores[dim] || 60) * w;
+        });
+        const examMatch = m.exams.some(ex => examGroups.includes(ex));
+        const finalScore = Math.min(99, Math.round(baseScore + (examMatch ? 4 : -3)));
+        return { ...m, matchScore: finalScore, examMatch };
+      }).sort((a, b) => b.matchScore - a.matchScore);
+
+      // 5) Chấm điểm 10 trường đại học/học viện
+      const rankedUnis = UNIVERSITIES.map(u => {
+        let baseScore = 0;
+        Object.entries(u.weights).forEach(([dim, w]) => {
+          baseScore += (scores[dim] || 60) * w;
+        });
+        let bonus = 0;
+        if (u.exams.some(ex => examGroups.includes(ex))) bonus += 3;
+        if (envStyle !== 'all' && u.style === envStyle) bonus += 6;
+        if (tierPref !== 'all' && u.tier === tierPref) bonus += 5;
+
+        // Thưởng thêm nếu trường mạnh ở Top 2 ngành của thí sinh
+        const topMajorCodes = rankedMajors.slice(0, 2).flatMap(m => m.unis);
+        if (topMajorCodes.includes(u.code)) bonus += 4;
+
+        const finalScore = Math.min(99, Math.round(baseScore + bonus));
+        return { ...u, matchScore: finalScore };
+      }).sort((a, b) => b.matchScore - a.matchScore);
+
+      computedResult = {
+        timestamp: new Date().toLocaleString('vi-VN'),
+        fullName,
+        schoolClass,
+        examGroups: examGroups.join(', '),
+        envStyle,
+        archetype: archetype.title,
+        top3Majors: rankedMajors.slice(0, 3).map(m => `${m.name} (${m.matchScore}%)`).join(' | '),
+        top3Universities: rankedUnis.slice(0, 3).map(u => `${u.code} - ${u.name} (${u.matchScore}%)`).join(' | '),
+        scores,
+        sortedIndicators,
+        rankedMajors,
+        rankedUnis
+      };
+
+      renderDashboard(computedResult, archetype);
+
+      if (shouldSyncSheets) {
+        syncToGoogleSheets(computedResult);
+      } else {
+        document.getElementById('sync-status-text').textContent = 'Chế độ xem thử mẫu (chưa ghi dữ liệu vào Google Sheets).';
+      }
+    }
+
+    function determineArchetype(t1, t2) {
+      const pair = [t1, t2];
+      if (pair.includes('security')) {
+        return {
+          title: 'Chuyên gia An ninh Mạng & Kiến trúc Bảo mật',
+          desc: 'Bạn sở hữu tư duy phòng thủ sắc bén, sự cẩn trọng cao độ và năng lực phân tích hệ thống chặt chẽ — tố chất vàng cho các ngành An toàn thông tin, Mật mã học và Bảo vệ hạ tầng số.'
+        };
+      }
+      if (pair.includes('research') || (pair.includes('logic') && pair.includes('math'))) {
+        return {
+          title: 'Kiến trúc sư Hệ thống & Trí tuệ Nhân tạo',
+          desc: 'Bạn nổi trội về tư duy thuật toán, mô hình hóa toán học và khả năng nghiên cứu chuyên sâu — rất phù hợp dẫn đầu trong lĩnh vực AI, Khoa học dữ liệu và Thiết kế vi mạch bán dẫn.'
+        };
+      }
+      if (pair.includes('hardware')) {
+        return {
+          title: 'Kỹ sư Điều khiển, Robot & Hệ thống Nhúng',
+          desc: 'Bạn có sự kết hợp hài hòa giữa tư duy kỹ thuật phần cứng và khả năng lập trình điều khiển — lý tưởng cho Tự động hóa công nghiệp, Cơ điện tử và Kỹ thuật Ô tô thế hệ mới.'
+        };
+      }
+      if (pair.includes('infra')) {
+        return {
+          title: 'Kỹ sư Hạ tầng Chiến lược & Đô thị Thông minh',
+          desc: 'Bạn có tầm nhìn không gian kết cấu vững vàng và năng lực tổ chức triển khai thực địa — phù hợp kiến tạo các công trình trọng điểm, cầu đường, giao thông thông minh và công nghệ BIM.'
+        };
+      }
+      if (pair.includes('energy')) {
+        return {
+          title: 'Kỹ sư Năng lượng Xanh & Hệ thống Điện Quốc gia',
+          desc: 'Bạn hướng tới những bài toán quy mô lớn về năng lượng, lưới điện thông minh và tài nguyên bền vững — trụ cột không thể thiếu của quá trình chuyển đổi xanh và công nghiệp hóa.'
+        };
+      }
+      return {
+        title: 'Nhà Quản trị Công nghệ & Phát triển Sản phẩm Số',
+        desc: 'Bạn kết nối xuất sắc giữa nền tảng kỹ thuật, tư duy người dùng và năng lực điều phối đội nhóm — phù hợp các vai trò Kỹ sư phần mềm định hướng sản phẩm, Quản lý dự án công nghệ và Khởi nghiệp.'
+      };
+    }
+
+    function renderDashboard(data, archetype) {
+      document.getElementById('screen-intro').classList.add('hidden');
+      document.getElementById('screen-quiz').classList.add('hidden');
+      document.getElementById('screen-result').classList.remove('hidden');
+
+      document.getElementById('res-archetype-title').textContent = archetype.title;
+      document.getElementById('res-archetype-desc').textContent = archetype.desc;
+      document.getElementById('res-student-name').textContent = data.fullName;
+      document.getElementById('res-student-school').textContent = data.schoolClass;
+      document.getElementById('res-exam-groups').textContent = data.examGroups;
+      document.getElementById('res-date').textContent = data.timestamp;
+
+      // Render Radar Chart (10 axes)
+      const ctx = document.getElementById('radarChart').getContext('2d');
+      if (radarChartInstance) radarChartInstance.destroy();
+
+      radarChartInstance = new Chart(ctx, {
+        type: 'radar',
+        data: {
+          labels: INDICATORS.map(i => i.short),
+          datasets: [{
+            label: 'Mức độ Năng lực & Sở thích (%)',
+            data: INDICATORS.map(i => data.scores[i.id]),
+            backgroundColor: 'rgba(37, 99, 235, 0.18)',
+            borderColor: '#1d4ed8',
+            borderWidth: 2.5,
+            pointBackgroundColor: '#1d4ed8',
+            pointBorderColor: '#ffffff',
+            pointHoverBackgroundColor: '#f59e0b',
+            pointRadius: 4
+          }]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          animation: { duration: 400 },
+          scales: {
+            r: {
+              min: 0,
+              max: 100,
+              ticks: { stepSize: 20, backdropColor: 'transparent', font: { size: 10 } },
+              pointLabels: {
+                font: { family: "'Be Vietnam Pro', sans-serif", size: 11, weight: '600' },
+                color: '#1e293b'
+              },
+              grid: { color: '#e2e8f0' },
+              angleLines: { color: '#cbd5e1' }
+            }
+          },
+          plugins: {
+            legend: { display: false }
+          }
+        }
+      });
+
+      // Render 10 Indicators Ranking List
+      const rankContainer = document.getElementById('indicators-ranking-list');
+      rankContainer.innerHTML = data.sortedIndicators.map((ind, idx) => {
+        let badge = 'Khá tốt';
+        let badgeClass = 'bg-sky-50 text-sky-700 border-sky-200';
+        if (ind.score >= 85) {
+          badge = 'Xuất sắc';
+          badgeClass = 'bg-emerald-50 text-emerald-700 border-emerald-200';
+        } else if (ind.score >= 72) {
+          badge = 'Nổi trội';
+          badgeClass = 'bg-blue-50 text-blue-700 border-blue-200';
+        } else if (ind.score < 55) {
+          badge = 'Cần bồi dưỡng';
+          badgeClass = 'bg-slate-100 text-slate-600 border-slate-200';
+        }
+
+        return `
+          <div class="space-y-1">
+            <div class="flex items-center justify-between text-xs sm:text-sm">
+              <div class="flex items-center gap-2 font-semibold text-slate-800">
+                <span class="w-5 h-5 rounded-full bg-slate-100 text-slate-600 text-xs flex items-center justify-center font-bold">${idx + 1}</span>
+                <span>${ind.name}</span>
+              </div>
+              <div class="flex items-center gap-2">
+                <span class="text-[11px] font-semibold px-2 py-0.5 rounded-full border ${badgeClass}">${badge}</span>
+                <span class="font-extrabold text-slate-900 w-9 text-right">${ind.score}%</span>
+              </div>
+            </div>
+            <div class="w-full h-2 bg-slate-100 rounded-full overflow-hidden">
+              <div class="h-full rounded-full" style="width: ${ind.score}%; background-color: ${ind.color};"></div>
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      // Render Top 4 Majors
+      const majorsGrid = document.getElementById('top-majors-grid');
+      majorsGrid.innerHTML = data.rankedMajors.slice(0, 4).map((m, idx) => {
+        const topDims = Object.entries(m.weights)
+          .sort((a, b) => b[1] - a[1])
+          .slice(0, 2)
+          .map(([dimId]) => INDICATORS.find(i => i.id === dimId).short);
+
+        return `
+          <div class="p-5 rounded-2xl border ${idx === 0 ? 'border-blue-300 bg-blue-50/40' : 'border-slate-200 bg-slate-50/50'} space-y-2.5">
+            <div class="flex items-start justify-between gap-2">
+              <div>
+                <span class="text-[11px] font-bold uppercase tracking-wider text-blue-700">Đề xuất #${idx + 1}</span>
+                <h4 class="font-bold text-slate-900 text-base mt-0.5">${m.name}</h4>
+              </div>
+              <span class="shrink-0 px-2.5 py-1 rounded-xl bg-blue-700 text-white font-extrabold text-xs">
+                Hợp ${m.matchScore}%
+              </span>
+            </div>
+            <p class="text-xs text-slate-600 leading-relaxed">
+              <strong>Lý do phù hợp:</strong> Khai thác trực tiếp thế mạnh về <strong>${topDims.join(' & ')}</strong> của bạn.
+            </p>
+            <div class="flex flex-wrap items-center justify-between gap-2 pt-1 text-xs">
+              <span class="text-slate-500">Tổ hợp: <strong class="text-slate-800">${m.exams.join(', ')}</strong></span>
+              <span class="text-slate-500">Trường mạnh: <strong class="text-blue-700">${m.unis.join(', ')}</strong></span>
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      // Render Top 3 Universities
+      const unisGrid = document.getElementById('top-universities-grid');
+      unisGrid.innerHTML = data.rankedUnis.slice(0, 3).map((u, idx) => `
+        <div class="p-5 rounded-2xl border ${idx === 0 ? 'border-amber-300 bg-amber-50/30' : 'border-slate-200 bg-white'} shadow-sm flex flex-col justify-between space-y-3">
+          <div class="space-y-2">
+            <div class="flex items-center justify-between">
+              <span class="px-2.5 py-1 rounded-lg bg-slate-900 text-white font-extrabold text-xs">${u.code}</span>
+              <span class="text-xs font-extrabold text-emerald-700 bg-emerald-50 px-2.5 py-1 rounded-full border border-emerald-200">
+                Tương thích ${u.matchScore}%
+              </span>
+            </div>
+            <h4 class="font-bold text-slate-900 text-base">${u.name}</h4>
+            <p class="text-xs text-slate-600 leading-relaxed">${u.strengths}</p>
+          </div>
+          <div class="pt-2 border-t border-slate-100 text-xs text-slate-500 space-y-1">
+            <div>Tổ hợp: <strong class="text-slate-800">${u.exams.join(', ')}</strong></div>
+            <div class="text-[11px] text-slate-600">${u.tuitionNote}</div>
+          </div>
+        </div>
+      `).join('');
+
+      renderUniversityTable();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function renderUniversityTable() {
+      if (!computedResult) return;
+      const majorFilter = document.getElementById('filter-major-group').value;
+      const styleFilter = document.getElementById('filter-uni-style').value;
+
+      const filtered = computedResult.rankedUnis.filter(u => {
+        const matchGroup = majorFilter === 'all' || u.groups.includes(majorFilter);
+        const matchStyle = styleFilter === 'all' || u.style === styleFilter;
+        return matchGroup && matchStyle;
+      });
+
+      const tbody = document.getElementById('uni-comparison-tbody');
+      if (!filtered.length) {
+        tbody.innerHTML = `<tr><td colspan="5" class="py-6 text-center text-slate-500">Không có trường nào khớp đồng thời 2 bộ lọc này. Hãy mở rộng bộ lọc để xem thêm.</td></tr>`;
+        return;
+      }
+
+      tbody.innerHTML = filtered.map(u => `
+        <tr class="hover:bg-slate-50 transition">
+          <td class="py-3.5 px-3 align-top">
+            <div class="font-extrabold text-slate-900">${u.code}</div>
+            <div class="text-xs text-slate-600 font-medium">${u.name}</div>
+          </td>
+          <td class="py-3.5 px-3 align-top text-slate-700 max-w-xs">${u.strengths}</td>
+          <td class="py-3.5 px-3 align-top font-semibold text-slate-800 whitespace-nowrap">${u.exams.join(', ')}</td>
+          <td class="py-3.5 px-3 align-top text-slate-600 max-w-xs">${u.tuitionNote}</td>
+          <td class="py-3.5 px-3 align-top text-right whitespace-nowrap">
+            <span class="inline-block px-2.5 py-1 rounded-full font-bold text-xs ${u.matchScore >= 80 ? 'bg-emerald-100 text-emerald-800' : 'bg-blue-50 text-blue-700'}">
+              ${u.matchScore}%
+            </span>
+          </td>
+        </tr>
+      `).join('');
+    }
+
+    // =========================================================================
+    // 8. ĐỒNG BỘ DỮ LIỆU VỀ GOOGLE SHEETS
+    // =========================================================================
+    async function syncToGoogleSheets(resultData) {
+      const url = getWebhookUrl();
+      const statusEl = document.getElementById('sync-status-text');
+      if (!url || !url.startsWith('https://script.google.com/')) {
+        statusEl.textContent = 'Chưa cấu hình Google Sheets Webhook.';
+        return;
+      }
+
+      statusEl.textContent = '⏳ Đang lưu kết quả về Google Sheets...';
+
+      const payload = {
+        timestamp: resultData.timestamp,
+        fullName: resultData.fullName,
+        schoolClass: resultData.schoolClass,
+        examGroups: resultData.examGroups,
+        envStyle: resultData.envStyle,
+        archetype: resultData.archetype,
+        top3Majors: resultData.top3Majors,
+        top3Universities: resultData.top3Universities,
+        scores: resultData.scores
+      };
+
+      try {
+        await fetch(url, {
+          method: 'POST',
+          mode: 'no-cors',
+          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+          body: JSON.stringify(payload)
+        });
+        statusEl.innerHTML = '<span class="text-emerald-700 font-semibold">✓ Đã lưu tự động kết quả về Google Sheets!</span>';
+      } catch (err) {
+        statusEl.innerHTML = '<span class="text-rose-600 font-semibold">⚠ Không thể kết nối Google Sheets (kiểm tra mạng).</span>';
+      }
+    }
+
+    // =========================================================================
+    // 9. XUẤT ẢNH KẾT QUẢ (PNG) QUA HTML2CANVAS
+    // =========================================================================
+    async function exportResultImage() {
+      const btn = document.getElementById('btn-export-png');
+      const area = document.getElementById('result-capture-area');
+      const originalText = btn.innerHTML;
+
+      try {
+        btn.disabled = true;
+        btn.innerHTML = '<span>⏳ Đang tạo ảnh sắc nét...</span>';
+
+        const canvas = await html2canvas(area, {
+          scale: 2,
+          useCORS: true,
+          backgroundColor: '#f8fafc',
+          logging: false
+        });
+
+        const link = document.createElement('a');
+        const safeName = (computedResult?.fullName || 'ket-qua').replace(/[^a-zA-Z0-9\u00C0-\u1EF9]/g, '_');
+        link.download = `TechPath_VN_${safeName}.png`;
+        link.href = canvas.toDataURL('image/png');
+        link.click();
+      } catch (e) {
+        alert('Trình duyệt gặp lỗi khi xuất ảnh. Bạn có thể dùng nút "In / Lưu PDF" bên cạnh.');
+      } finally {
+        btn.disabled = false;
+        btn.innerHTML = originalText;
+      }
+    }
+
+    // =========================================================================
+    // 10. MODAL CẤU HÌNH GOOGLE SHEETS
+    // =========================================================================
+    function openSheetsModal() {
+      document.getElementById('modal-webhook-input').value = getWebhookUrl();
+      document.getElementById('sheets-modal').classList.remove('hidden');
+    }
+
+    function closeSheetsModal() {
+      document.getElementById('sheets-modal').classList.add('hidden');
+    }
+
+    function saveWebhookUrl() {
+      const val = document.getElementById('modal-webhook-input').value.trim();
+      if (val && val.startsWith('https://script.google.com/')) {
+        localStorage.setItem('techpath_sheets_webhook', val);
+        closeSheetsModal();
+        alert('Đã lưu đường dẫn Google Sheets thành công!');
+      } else {
+        alert('Vui lòng nhập đúng đường dẫn Google Apps Script có dạng https://script.google.com/macros/s/.../exec');
+      }
+    }
+
+    function resetDefaultWebhook() {
+      localStorage.removeItem('techpath_sheets_webhook');
+      document.getElementById('modal-webhook-input').value = DEFAULT_SHEETS_WEBHOOK_URL;
+      alert('Đã khôi phục về đường dẫn Google Sheets mặc định của bạn.');
+    }
+  </script>
+</body>
+</html>
